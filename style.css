@@ -1,0 +1,25 @@
+body { background: #f4f6f9; }
+
+.hero {
+  background: linear-gradient(135deg, #0c2345, #211239);
+  color: rgb(200, 195, 195);
+  padding: 80px 0;
+}
+
+.section-dark {
+  background: #212529;
+  color: rgb(201, 182, 182);
+}
+
+.card-box { transition: 0.3s; }
+.card-box:hover { transform: translateY(-10px); }
+
+.card-icon { font-size: 2rem; }
+
+.form-box {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.contact-icon { font-size: 1.5rem; }
