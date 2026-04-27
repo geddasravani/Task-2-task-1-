@@ -1,116 +1,148 @@
-# Task-2-task-1-
-task 1 with nunjucks ,gulps
-Task 2 – Nunjucks + Gulp Project
-A multi-page website built using Nunjucks as the HTML templating engine and Gulp as the task runner/bundler. The project compiles templates, minifies CSS/HTML, concatenates JS, and live-reloads the browser via BrowserSync.
+# 🌐 SRAVS — Task 2 | Nunjucks + Gulp
 
-Templating Engine — Nunjucks
-Nunjucks (by Mozilla) was chosen as the templating engine for this project.
+> Internship Task 2 — Recreating Task 1 website using a mandatory tech stack:
+> **Nunjucks** (templating engine) + **Gulp** (task runner)
 
-Why Nunjucks?
-Supports template inheritance — a single layout.njk base file is extended by every page, so the navbar and footer are written only once.
-Uses {% block %} tags to inject page-specific content into the base layout.
-Supports partials — reusable components like navbar.njk and footer.njk are included with {% include %}.
-Familiar Jinja2-style syntax, easy to read and maintain.
-Project Template Structure
-src/
-├── templates/
-│   ├── pages/
-│   │   ├── index.njk        ← Home page
-│   │   ├── about.njk        ← About page
-│   │   └── contact.njk      ← Contact page
-│   └── partials/
-│       ├── layout.njk       ← Base layout (extends)
-│       ├── navbar.njk       ← Navbar partial
-│       └── footer.njk       ← Footer partial
-├── assets/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── main.js
-Every page extends the base layout like this:
+---
 
-{% extends "partials/layout.njk" %}
+## 🚀 Live Demo
 
-{% block title %}Home — My Project{% endblock %}
+🔗https://geddasravani.github.io/Task-2-task-1-/index.html
+---
 
-{% block content %}
-  <h1>Welcome!</h1>
-{% endblock %}
-Task Runner / Bundler — Gulp
-Gulp was chosen as the task runner for this project.
+## 🛠️ Tech Stack
 
-Why Gulp?
-Simple, code-based configuration via gulpfile.js (no complex config files).
-Handles all build steps in one place: compile Nunjucks → minify HTML → process CSS → concatenate JS → copy assets.
-BrowserSync integration gives instant live reload on file save.
-The watch task monitors source files and re-runs only what changed.
-What Gulp Does in This Project
-Gulp Task	What It Does
-nunjucks	Compiles .njk templates → .html files in dist/
-styles	Copies & minifies CSS into dist/assets/css/
-scripts	Concatenates & minifies JS into dist/assets/js/
-assets	Copies images/fonts into dist/assets/
-clean	Deletes the dist/ folder before each fresh build
-serve	Starts BrowserSync dev server + watches for changes
-build	Runs clean → nunjucks → styles → scripts → assets
-Dependencies
-All dependencies are listed in package.json under devDependencies:
+| Category | Technology |
+|---|---|
+| Templating Engine | Nunjucks |
+| Task Runner | Gulp 4 |
+| CSS Framework | Bootstrap 5 |
+| Animations | AOS (Animate On Scroll) |
+| Dev Server | BrowserSync |
 
-Package	Version	Purpose
-gulp	^4.x	Task runner core
-gulp-nunjucks-render	^2.x	Compiles Nunjucks templates
-gulp-htmlmin	^5.x	Minifies HTML output
-gulp-concat	^2.x	Concatenates JS files
-gulp-clean-css	^4.x	Minifies CSS
-browser-sync	^3.x	Live reload dev server
-del	^6.x	Cleans dist/ folder
-How to Install Dependencies
-Make sure you have Node.js (v16 or above) installed. Download from nodejs.org if needed.
+---
 
-1. Open the project folder in your terminal
-cd C:\Users\Sravanth\Downloads\task2-project
-⚠️ Make sure your terminal is inside the folder that contains package.json before running any npm commands.
+## 📁 Project Structure
 
-2. Install all dependencies
+```
+sravs-task2/
+├── gulpfile.js              # Gulp tasks (compile, copy, serve, watch)
+├── package.json             # Dependencies and scripts
+├── .gitignore               # Ignores node_modules/, dist/, .cache/
+├── README.md                # Project documentation
+└── src/
+    ├── templates/
+    │   ├── layouts/
+    │   │   └── layout.njk   # Base layout (navbar + footer)
+    │   ├── index.njk        # Home page
+    │   ├── about.njk        # About page
+    │   └── contact.njk      # Contact page
+    └── assets/
+        ├── css/
+        │   └── style.css    # Custom styles
+        └── js/
+            └── main.js      # AOS init + form handler
+```
+
+---
+
+## ⚙️ How It Works
+
+- **Nunjucks** templates are written in `src/templates/`
+- **Gulp** compiles `.njk` files → `dist/*.html`
+- **Gulp** copies `src/assets/` → `dist/assets/`
+- **BrowserSync** serves `dist/` with live reload at `localhost:3000`
+
+---
+
+## 📦 Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-username/sravs-task2.git
+cd sravs-task2
+```
+
+### 2. Install dependencies
+
+```bash
 npm install
-This reads package.json and downloads all packages into the node_modules/ folder. Wait for it to fully complete — you will see a message like added 250 packages.
+```
 
-How to Run the Project
-Development mode (live reload)
+### 3. Start development server
+
+```bash
 npm start
-This runs the gulp default task which:
+```
 
-Cleans the dist/ folder
-Compiles all Nunjucks templates to HTML
-Processes CSS and JS
-Starts a BrowserSync server at http://localhost:3000
-Watches for file changes and auto-reloads the browser
-Production build (no server)
+This will:
+- Compile all Nunjucks templates into `dist/`
+- Copy all assets into `dist/assets/`
+- Open browser at `http://localhost:3000`
+- Watch for file changes with live reload
+
+### 4. Build only (no server)
+
+```bash
 npm run build
-This compiles everything into the dist/ folder ready for deployment. Upload the contents of dist/ to any static host.
+```
 
-Output Structure
-After running npm start or npm run build, the dist/ folder is generated:
+---
 
+## 📄 Pages
+
+| Page | File | Description |
+|---|---|---|
+| Home | `index.njk` | Hero section + feature cards |
+| About | `about.njk` | Vision, goal, services offered |
+| Contact | `contact.njk` | Contact details + message form |
+
+---
+
+## ✨ Features
+
+- ✅ Nunjucks templating with base layout
+- ✅ Gulp 4 build system
+- ✅ Bootstrap 5 responsive design
+- ✅ AOS scroll animations
+- ✅ BrowserSync live reload
+- ✅ Contact form with success message
+- ✅ Mobile responsive navbar
+- ✅ Clean folder structure
+
+---
+
+## 🙈 .gitignore
+
+```
+node_modules/
 dist/
-├── index.html
-├── about.html
-├── contact.html
-└── assets/
-    ├── css/
-    │   └── style.css
-    └── js/
-        └── main.js
-Common Errors & Fixes
-Error	Fix
-ENOENT: no such file or directory, package.json	Run cd into the correct project folder first
-npm start fails immediately	Run npm install first and wait for it to finish
-gulp: command not found	Run npm install again — gulp is missing from node_modules
-Port 3000 already in use	Close other terminals or change the port in gulpfile.js
-Tech Stack Summary
-HTML Templating → Nunjucks (.njk)
-Task Runner → Gulp 4
-CSS → Plain CSS3 (processed by gulp-clean-css)
-JavaScript → Vanilla JS (concatenated by gulp-concat)
-Dev Server → BrowserSync (live reload)
-Package Manager → npm
+.cache/
+```
+
+---
+
+## 📌 Notes
+
+- `dist/` folder is **not pushed to GitHub** (auto-generated by Gulp)
+- `node_modules/` is **not pushed to GitHub** (installed via `npm install`)
+- Run `npm start` every time to regenerate `dist/` locally
+
+---
+
+## 👩‍💻 Author
+
+**Sravani Gedda**
+📧 sravanigedda2108@gmail.com
+📍 Hyderabad, India
+
+---
+
+## 📚 References
+
+- [Nunjucks Docs](https://mozilla.github.io/nunjucks/)
+- [Gulp Docs](https://gulpjs.com/docs/en/getting-started/quick-start)
+- [Bootstrap 5](https://getbootstrap.com/)
+- [AOS Library](https://michalsnik.github.io/aos/)
+- [BrowserSync](https://browsersync.io/)
